@@ -1,0 +1,37 @@
+.stepper{display:flex;align-items:center;gap:5px}.stepper input{min-width:0}#fields details{grid-column:1/-1}.mobileOnly{display:none}
+@media(max-width:800px){
+body{background:#edf3f0;overflow-wrap:anywhere}
+aside{position:static;width:auto;height:auto;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.brand{font-size:20px}aside small,aside footer,header>div:first-child,.eyebrow{display:none}
+nav{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;background:#172e2b;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+nav button{text-align:center;font-size:13px;padding:6px 1px;white-space:nowrap}
+main{margin:0;padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
+header{padding:0;border:0}.actions{width:100%;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px}
+button,summary{touch-action:manipulation;min-height:44px;font-size:14px;padding:9px 6px}
+summary{line-height:26px;margin-top:0!important}
+input,textarea,select{font-size:16px;min-height:46px;max-width:100%;min-width:0}
+label,.grid>*,.row>*,.form>*,.compare>*{min-width:0}
+.grid,.form,.compare{grid-template-columns:minmax(0,1fr);gap:12px}.full{grid-column:1/-1}
+.card{padding:15px;margin:0 0 12px!important;border-radius:16px}
+main>div.card{margin-top:12px!important;padding:10px 13px}
+main>div.card>.row{align-items:end;gap:8px;margin-bottom:6px}
+main>div.card>.row button{font-size:12px;max-width:104px}
+.hero{margin:12px 0;padding:17px;display:block;border-radius:16px}
+.hero h2{font-size:19px!important;margin:10px 0 0!important}.hero p{margin:4px 0 10px;font-size:12px}.hero p small{display:none}
+.numbers{margin:0;gap:10px;font-size:11px}.numbers>div{flex:1;background:#ffffff12;border-radius:10px;padding:10px 13px}.numbers strong{font-size:32px}
+.mobileOnly{display:block}#fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fields>label{grid-column:1/-1}#fields>.stepField{grid-column:auto;grid-row:1;background:#eff6f2;border-radius:12px;padding:10px 5px;text-align:center}
+.stepper{display:grid;grid-template-columns:1fr 1fr;gap:5px}.stepper input{grid-column:1/-1;text-align:center;font-size:27px;font-weight:700;padding:3px;border:0;background:transparent;margin:0;appearance:textfield}.stepper button{font-size:22px;padding:0;color:#116b52}
+#fields details{grid-column:1/-1;background:#f5f8f6;border-radius:10px;padding:0 10px}#fields details label{margin:8px 0}
+#form>.row{display:block}#form>.row button{width:100%;margin-top:8px;font-weight:bold}
+.chips button{font-size:14px}.toast{bottom:calc(76px + env(safe-area-inset-bottom));right:12px;left:12px;z-index:15}
+#records table,#recent table,tbody,tr,td{display:block}#records thead,#recent thead{display:none}
+:is(#records,#recent) tr{border-top:1px solid #dce3df;padding:10px 0}
+:is(#records,#recent) td{border:0;padding:5px;font-size:14px}
+:is(#records,#recent) td:before{color:#60796f;font-size:12px}
+:is(#records,#recent) td:nth-child(2):before{content:'伸側／壓側　'}
+:is(#records,#recent) td:nth-child(4):before{content:'舒適／穩定　'}
+:is(#records,#recent) button{width:100%}
+#comparison table{display:table;table-layout:fixed}#comparison tbody{display:table-row-group}#comparison tr{display:table-row}#comparison td,#comparison th{display:table-cell;padding:10px 4px;vertical-align:top}
+#comparison th:first-child{width:24%}#catalog{max-height:52vh;overflow:auto}
+}

@@ -1,0 +1,4 @@
+const version='ride-tune-v1',assets=['./','index.html','app.js','garage.js','phone.css','phone.js','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest'].map(x=>new URL(x,self.registration.scope).href)
+self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(assets)))
+self.onactivate=e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('ride-tune-v')&&k!==version)await caches.delete(k);await clients.claim()})())
+self.onfetch=e=>{const u=new URL(e.request.url);u.search='';if(e.request.method==='GET'&&assets.includes(u.href))e.respondWith((async()=>{const c=await caches.open(version);try{let r=await fetch(e.request,{cache:'no-cache'});if(r.ok&&!r.redirected){await c.put(u.href,r.clone());return r}}catch{}return await c.match(u.href)||Response.error()})())}
