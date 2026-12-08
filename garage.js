@@ -19,3 +19,52 @@ const h=document.createElement('h3'),box=document.createElement('div');h.textCon
 for(const name of list){let item=document.createElement(i===2?'span':'button');item.textContent=name;if(i===2)item.className='note';else item.onclick=()=>{el('addbike').open=true;el('maker').selectedIndex=b;el('pos').selectedIndex=i===3?(/DSF|DL35/.test(name)?0:1):i;refresh();el('series').value=name;if(i!==3)el('pick').value=name;el('vehicle').focus()};box.append(item)}
 }));if(!out.childElementCount)out.textContent='沒有符合的品項，可自行輸入型號。'}
 el('query').oninput=showCatalog;showCatalog();
+// RIDE TUNE 手機下拉選單修正
+const vehicleMenu = document.createElement('select');
+vehicleMenu.id = 'vehicleMenu';
+
+vehicleMenu.add(new Option(
+  `請選擇車款（${models.length} 款）`, ''
+));
+
+models.forEach(model => {
+  vehicleMenu.add(new Option(model, model));
+});
+
+vehicleMenu.add(new Option('其他車款', ''));
+
+const vehicleInput = el('vehicle');
+vehicleInput.removeAttribute('list');
+vehicleInput.before(vehicleMenu);
+
+vehicleMenu.onchange = () => {
+  vehicleInput.value = vehicleMenu.value;
+};
+
+function updateProductMenu() {
+  const brand = el('maker').selectedIndex;
+  const position = el('pos').selectedIndex;
+  const list = products[brand][position];
+  const menu = el('pick');
+
+  menu.options.length = 0;
+  menu.add(new Option(
+    `請選擇避震型號（${list.length} 款）`, ''
+  ));
+
+  list.forEach(item => {
+    menu.add(new Option(item, item));
+  });
+
+  menu.add(new Option('其他型號', ''));
+  el('series').value = '';
+}
+
+el('maker').onchange = updateProductMenu;
+el('pos').onchange = updateProductMenu;
+
+el('pick').onchange = () => {
+  el('series').value = el('pick').value;
+};
+
+updateProductMenu();
