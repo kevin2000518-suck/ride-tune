@@ -68,3 +68,71 @@ el('pick').onchange = () => {
 };
 
 updateProductMenu();
+// RIDE TUNE 車庫 UI 更新
+(() => {
+  const bike = document.getElementById('addbike');
+  const catalog = document.getElementById('query')
+    .closest('details');
+
+  // 交換順序
+  bike.before(catalog);
+  catalog.before(bike);
+
+  // 修改名稱
+  catalog.querySelector('summary').textContent =
+    '前叉 後避震';
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+    .garage-dropdown {
+      margin-top: 12px !important;
+    }
+
+    .garage-dropdown > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      margin: 0 !important;
+      background: #fafcfb;
+      border: 1px solid #d9e2dd;
+      border-radius: 7px;
+      color: #203a30 !important;
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .garage-dropdown > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .garage-dropdown > summary::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid #52665d;
+      border-bottom: 2px solid #52665d;
+      transform: rotate(45deg);
+      transition: transform .2s;
+      margin-right: 4px;
+    }
+
+    .garage-dropdown[open] > summary::after {
+      transform: rotate(225deg);
+    }
+
+    .garage-dropdown[open] > summary {
+      border-color: #17765e;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  bike.classList.add('garage-dropdown');
+  catalog.classList.add('garage-dropdown');
+})();
